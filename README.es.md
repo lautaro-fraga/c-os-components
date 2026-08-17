@@ -2,35 +2,103 @@
   <a href="README.md">English</a> | <b>Español</b>
 </p>
 
-# Proyectos de Sistemas Operativos
+# Shell en C
 
-Colección de trabajos prácticos de Sistemas Operativos desarrollados en C sobre sistemas Unix. El repositorio está organizado en tres ramas, cada una correspondiente a un proyecto diferente: una shell, un scheduler y un filesystem basado en FUSE.
+Implementación de una shell de Unix desarrollada en C como parte de un trabajo práctico de Sistemas Operativos. La shell soporta ejecución de binarios, redirecciones, pipes, expansión de variables, variables de entorno temporales, procesos en segundo plano y distintos comandos built-in.
 
-**Proyectos:**
-
-* Shell
-* Scheduler
-* Filesystem FUSE
-
-**Tecnologías utilizadas:** C, Unix, POSIX, FUSE.
+**Tecnologías utilizadas:** C, Unix, POSIX.
 
 ---
 
-### Estructura del Repositorio
+### Funcionalidades
 
-Cada proyecto se encuentra desarrollado en una rama independiente:
+La shell implementa las siguientes funcionalidades:
 
-* `shell` — Implementación de una shell de Unix.
-* `scheduler` — Implementación de un scheduler con prioridades.
-* `filesystem` — Implementación de un filesystem utilizando FUSE.
+* Ejecución de binarios con búsqueda en `$PATH`, con y sin argumentos.
+* Redirecciones de entrada y salida:
 
-Para acceder al código de cada proyecto, seleccionar la rama correspondiente.
+  * `<` — redirección de entrada estándar.
+  * `>` — redirección de salida estándar.
+  * `2>` — redirección de error estándar.
+  * `2>&1` — redirección de error estándar a la salida estándar.
+* Pipes, incluyendo pipes anidados.
+* Expansión de variables al ejecutar comandos. Las variables inexistentes se reemplazan por una cadena vacía.
+* Variables de entorno temporales para la ejecución de comandos.
+* Pseudo-variable `$?`, que permite acceder al código de salida del comando anterior.
+* Comandos built-in:
+
+  * `cd`
+  * `exit`
+  * `pwd`
+* Ejecución de procesos en segundo plano.
+
+---
+
+### Conceptos de Sistemas Operativos
+
+El proyecto trabaja con distintos conceptos fundamentales de Sistemas Operativos y Unix, incluyendo:
+
+* Procesos
+* Creación y ejecución de procesos
+* File descriptors
+* Redirecciones
+* Pipes
+* Variables de entorno
+* Señales
+* Procesos en primer y segundo plano
+* Comandos built-in
+
+---
+
+### Compilación y Ejecución
+
+Para compilar el proyecto:
+
+```bash
+make
+```
+
+Para correr la shell:
+
+```bash
+./sh
+```
+
+---
+
+### Pruebas
+
+El proyecto incluye una suite de pruebas para verificar el correcto funcionamiento de las distintas funcionalidades de la shell.
+
+Para ejecutar todas las pruebas:
+
+```bash
+make test
+```
+
+Para ejecutar una única prueba:
+
+```bash
+make test-TEST_NAME
+```
+
+Por ejemplo:
+
+```bash
+make test-env_empty_variable
+```
+
+---
+
+### Repositorio del Trabajo Práctico
+
+El proyecto está basado en el esqueleto proporcionado para el [TP: Shell](https://fisop.github.io/website/tps/shell) de la materia **Sistemas Operativos - FIUBA**.
 
 ---
 
 ### Contexto Académico
 
-Estos proyectos fueron desarrollados como parte de los trabajos prácticos de la cátedra Méndez de la materia Sistemas Operativos de la FIUBA.
+Este proyecto fue desarrollado como parte de un trabajo práctico de la materia **Sistemas Operativos** de la **Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA)**.
 
 ---
 
