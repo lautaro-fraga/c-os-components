@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+
+##
+## Usage: dock {build|make|run|exec|test}
+##
+
+DOCKER="docker"
+CONTAINER_NAME="fs"
+IMAGE_NAME="fisop-fs"
+
+usage() {
+        echo "Usage: $0 {build|make|run|exec|test}"
+        exit 1
+}
+
+build_container() {
+        "$DOCKER" build -t "$IMAGE_NAME" -f Dockerfile .
+}
+
+make_container() {
+        "$DOCKER" container run --rm \
+                --user "$(id -u):$(id -g)" \
+                -v "$PWD:/fisopfs" \
+                -w /fisopfs \
+                "$IMAGE_NAME" make
+}
+
+run_container() {
+        "$DOCKER" container run -it --rm --name="$CONTAINER_NAME" \
+		-v "$PWD:/fisopfs" \
+		--device /dev/fuse \
+		--cap-add SYS_ADMIN \
+		--security-opt apparmor:unconfined \
+		"$IMAGE_NAME" bash
+}
+
+exec_container() {
+        "$DOCKER" exec -it "$CONTAINER_NAME" bash
+}
+
+test_container() {
+        "$DOCKER" container run --rm \
+                --device /dev/fuse \
+                --cap-add SYS_ADMIN \
+                --security-opt apparmor:unconfined \
+                -v "$PWD:/fisopfs:ro" \
+                "$IMAGE_NAME" \
+                bash -lc 'mkdir -p /tmp/fisopfs-test &&
+                        cp /fisopfs/Makefile /fisopfs/fisopfs.c /fisopfs/fs.c \
+                                /fisopfs/fs.h /fisopfs/test.sh /tmp/fisopfs-test/ &&
+                        cd /tmp/fisopfs-test &&
+                        make &&
+                        ./test.sh'
+}
+
+main() {
+        if [ "$#" -ne 1 ]; then
+                usage
+        fi
+
+        case $1 in
+                "build")
+                        build_container
+                ;;
+                "make")
+                        make_container
+                ;;
+                "run")
+                        run_container
+                ;;
+                "exec")
+                        exec_container
+                ;;
+                "test")
+                        test_container
+                ;;
+                *)
+                        usage
+                ;;
+        esac
+
+}
+
+main "$@"
